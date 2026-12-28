@@ -1,0 +1,76 @@
+/*
+ * Tema de Control Inmueble: azul cielo, azul claro, negro y blanco.
+ * Se carga después de los estilos de Filament (ver filament/recursos.blade.php).
+ * No necesita compilarse: se edita y listo.
+ */
+:root {
+    --ci-negro: #0b1220;
+    --ci-negro-suave: #172033;
+    --ci-cielo: #0ea5e9;
+    --ci-cielo-oscuro: #0369a1;
+    --ci-claro: #7dd3fc;
+    --ci-fondo: #f0f9ff;
+    --ci-borde: #bae6fd;
+}
+
+/* ---------- Fondo general y barra superior ---------- */
+.fi-body { background-color: var(--ci-fondo); }
+.fi-topbar { box-shadow: none; border-bottom: 1px solid var(--ci-borde); }
+
+/* ---------- Menú lateral negro ---------- */
+.fi-body .fi-sidebar { background-color: var(--ci-negro); }
+.fi-sidebar .fi-sidebar-header { background-color: #fff; }
+.fi-sidebar .fi-sidebar-item-label { color: #e2e8f0; }
+.fi-sidebar .fi-sidebar-item-btn > .fi-icon { color: var(--ci-claro); }
+.fi-sidebar .fi-sidebar-group-label { color: #94a3b8; }
+.fi-sidebar .fi-sidebar-item > .fi-sidebar-item-btn:hover,
+.fi-sidebar .fi-sidebar-item > .fi-sidebar-item-btn:focus-visible { background-color: var(--ci-negro-suave); }
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn { background-color: var(--ci-claro); }
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label { color: var(--ci-negro); font-weight: 600; }
+
+/* Selector de corredora (tenant) */
+.fi-sidebar .fi-tenant-menu-trigger { background-color: var(--ci-negro-suave); }
+.fi-sidebar .fi-tenant-menu-trigger:hover,
+.fi-sidebar .fi-tenant-menu-trigger:focus-visible { background-color: #22304a; }
+.fi-sidebar .fi-tenant-menu-trigger,
+.fi-sidebar .fi-tenant-menu-trigger .fi-tenant-menu-trigger-tenant-name { color: #fff; }
+.fi-sidebar .fi-tenant-menu-trigger .fi-tenant-menu-trigger-current-tenant-label,
+.fi-sidebar .fi-tenant-menu-trigger .fi-icon { color: var(--ci-claro); }
+
+/* ---------- Inicio de sesión ---------- */
+.fi-simple-layout { background: linear-gradient(180deg, #7dd3fc 0, #e0f2fe 45%, #fff 100%); }
+.fi-simple-layout .fi-logo { height: 3.75rem !important; }
+
+/* ---------- Tarjetas de propiedades ---------- */
+.ci-portada { width: 100%; }
+.ci-portada img { width: 100%; height: 11rem; object-fit: cover; border-radius: .625rem; }
+.ci-etiquetas { gap: .375rem; }
+.ci-etiquetas > * { flex: 0 0 auto; }
+
+/* ---------- Mapas ---------- */
+.ci-mapa { height: 20rem; border-radius: .75rem; border: 1px solid var(--ci-borde); background: #e0f2fe; z-index: 0; isolation: isolate; }
+.ci-mapa-alto { height: calc(100dvh - 14rem); min-height: 24rem; }
+.ci-selector-mapa-barra { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .5rem; font-size: .875rem; color: #475569; }
+.ci-selector-mapa-barra > span { flex: 1 1 14rem; }
+.ci-boton-mapa { min-height: 2.5rem; padding: .25rem .875rem; border: 1px solid var(--ci-borde); border-radius: .5rem; background: #fff; color: var(--ci-cielo-oscuro); font-weight: 600; cursor: pointer; }
+.ci-boton-mapa:hover { background: var(--ci-fondo); }
+.ci-boton-mapa:disabled { opacity: .6; cursor: progress; }
+.ci-mapa-error { margin-bottom: .5rem; font-size: .875rem; color: #b91c1c; }
+.ci-ventana { display: grid; gap: .125rem; font-size: .8125rem; }
+.ci-ventana strong { font-size: .9375rem; }
+.leaflet-container .ci-ventana a { margin-top: .25rem; color: var(--ci-cielo-oscuro); font-weight: 600; }
+.ci-nota { font-size: .875rem; color: #475569; }
+
+/* ---------- Galería de la ficha ---------- */
+.ci-galeria { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .25rem; }
+.ci-galeria a { flex: 0 0 min(85%, 24rem); scroll-snap-align: start; }
+.ci-galeria img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .75rem; background: #e0f2fe; }
+
+/* ---------- Teléfonos ---------- */
+@media (max-width: 640px) {
+    /* 16px evita que el iPhone haga zoom al tocar un campo. */
+    .fi-body input, .fi-body select, .fi-body textarea { font-size: 16px !important; }
+    .ci-mapa { height: 17rem; }
+    .ci-mapa-alto { height: calc(100dvh - 12rem); }
+}
